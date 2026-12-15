@@ -244,10 +244,15 @@ void WebServerBase::SetupWebServer() {
         host = request->getParam("host")->value();
         broker_port = request->getParam("brport")->value();
 
-        String devId = WiFi.macAddress();
-        devId.toLowerCase();
-        devId.replace(":", "-");
-        device_id = devId;
+        // Allow devID to be set via the /pair endpoint for testing purposes
+        if (request->hasArg("devid")) {
+            device_id = request->getParam("devid")->value();
+        } else {
+            String devId = WiFi.macAddress();
+            devId.toLowerCase();
+            devId.replace(":", "-");
+            device_id = devId;
+        }
         person_id = Sha256(person_mail);
         Serial.println("WebServerBase update:");
         Serial.println("SSID_Name = " + ssid_name);

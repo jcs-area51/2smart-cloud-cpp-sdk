@@ -21,11 +21,8 @@ bool WifiClient::Connect() {
             WiFi.setAutoReconnect(true);
             WiFi.persistent(true);
 
-            Serial.println("IP address: ");
-            Serial.println(WiFi.localIP());
-            Serial.println(ssid_name_);
-            Serial.println(ssid_password_);
-
+            Serial.printf("\nSSID: %s, PWD: %s, IP address: %s, \n", ssid_name_.c_str(), ssid_password_.c_str(), WiFi.localIP().toString().c_str());
+  
             wifi_reconnect_time_ = millis();
         } else if (millis() - kBlinkingPairingDelay_ > last_blink_time_) {
             last_blink_time_ = millis();

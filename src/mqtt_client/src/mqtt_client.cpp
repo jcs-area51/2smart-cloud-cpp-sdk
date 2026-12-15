@@ -31,7 +31,7 @@ bool MqttClient::Connect() {
         Serial.println("Can't connect to remote host!");
         return false;
     }
-
+    //Serial.printf(">> Connecting to MQTT broker %s:%s with username: %s, password: %s\n", this->host_.c_str(), this->port_.c_str(), this->username_.c_str(), this->password_.c_str());
     return client_->connect(session_id_.c_str(), this->username_.c_str(), this->password_.c_str(), 0, 0, 0, 0, 0);
 }
 
@@ -70,6 +70,7 @@ bool MqttClient::Subscribe(String topic) {  // subscribe to 1 topic
 
 bool MqttClient::Publish(String topic, String payload, bool retained = 1) {  // publish to 1 topic
     if (!this->IsConnected()) return false;
+    //Serial.printf("Publishing to topic: %s, payload: %s, retained: %d\n", topic.c_str(), payload.c_str(), retained);    
     if (client_->publish(topic.c_str(), payload.c_str(), retained)) {
         return true;
     } else {

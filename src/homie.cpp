@@ -6,9 +6,10 @@ bool Homie::Init(String user_hash, String host, String broker_port, String token
     if (millis() - reinit_homie_time_ < kDelayForReconnectHomie) return false;
     bool status = true;
     this->user_hash_ = user_hash;
+    Serial.printf(">> Homie init with user_hash: %s, host: %s, broker_port: %s, token: %s\n", user_hash.c_str(), host.c_str(), broker_port.c_str(), token.c_str());    
     if (!mqtt_client_->Init(user_hash_, host, broker_port, token, callback)) status = false;
     if (device_ == nullptr) {
-        Serial.println("Device not setted in homie");
+        Serial.println("Device not set in homie");
         status = false;
     }
 
