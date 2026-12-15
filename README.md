@@ -2,6 +2,8 @@
 
 A SDK for creating a firmware for using with 2Smart Cloud.
 
+This is a test branch to troubleshoot why device connects in mobile but not in portal.
+
 ## Platforms
 
 This sdk currently support ESP32 platform.
