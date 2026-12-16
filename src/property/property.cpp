@@ -81,8 +81,12 @@ void Property::SetValue(String value) {
     }
 
     this->has_new_value_ = value_ != value;
-    this->value_ = value;
-    HandleSettingNewValue();
+    if (this->has_new_value_){
+        Serial.printf("New Prop Value: %s= %s\n",this->name_,value_)
+        this->value_ = value;
+        HandleSettingNewValue();
+    }
+
 
     if (homie_ != nullptr) homie_->Publish(*this, "", value_, retained_);
 }
