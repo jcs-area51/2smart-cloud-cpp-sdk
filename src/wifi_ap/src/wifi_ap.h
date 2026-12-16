@@ -5,6 +5,7 @@
 class WifiAp {
  public:
     WifiAp();
+    WifiAp(uint8_t statusPIN);
     ~WifiAp() { Serial.println("WifiAp destroyed"); }
 
     void Start(String ssid_name, String ssid_pass);
@@ -12,7 +13,7 @@ class WifiAp {
     void Blink();
 
  private:
-    const uint8_t kLedStatus_ = 2;
+    uint8_t kLedStatus_ = 2;
     const uint16_t kBlinkingTimeAPMode_ = 1000;  // once in N msec
     uint32_t last_blink_AP_ = 0;                 // millis();
 };

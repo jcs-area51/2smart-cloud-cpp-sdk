@@ -1,6 +1,12 @@
 #include "wifi_ap.h"
 
+
 WifiAp::WifiAp() {
+    pinMode(kLedStatus_, OUTPUT);
+    digitalWrite(kLedStatus_, LOW);
+}
+WifiAp::WifiAp(uint8_t statusPIN){
+    kLedStatus_=statusPIN;
     pinMode(kLedStatus_, OUTPUT);
     digitalWrite(kLedStatus_, LOW);
 }
@@ -24,3 +30,4 @@ void WifiAp::Blink() {
         last_blink_AP_ = millis();
     }
 }
+

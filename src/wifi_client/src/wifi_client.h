@@ -5,6 +5,8 @@
 class WifiClient {
  public:
     WifiClient() {}
+    WifiClient(uint8_t statusPIN) { kLedStatus_=statusPIN; }
+
     ~WifiClient() { Serial.println("WifiClient destroyed"); }
 
     void SetCredentials(String ssid_name, String ssid_password);
@@ -13,7 +15,7 @@ class WifiClient {
     bool isConnected();
 
  private:
-    const uint8_t kLedStatus_ = 2;
+    uint8_t kLedStatus_ = 2;
     const uint8_t kBlinkingPairingDelay_ = 250;  // ms
 
     const uint16_t kWifiReconnectDelay_ = 5 * 1000;  // sec
