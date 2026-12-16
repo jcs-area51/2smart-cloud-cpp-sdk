@@ -82,7 +82,7 @@ void Property::SetValue(String value) {
 
     this->has_new_value_ = value_ != value;
     if (this->has_new_value_){
-        Serial.printf("New Prop Value: %s= %s\n",this->name_,value_)
+        Serial.printf("New Prop Value: %s= %s\n",this->name_,value_);
         this->value_ = value;
         HandleSettingNewValue();
     }
